@@ -1,0 +1,35 @@
+class,objets_test,AP50,AP50-95
+bus,1,1.000,1.000
+motorcycle,2,1.000,0.751
+bed,1,1.000,0.500
+tv,1,1.000,0.900
+train,1,1.000,0.900
+stop sign,1,1.000,0.800
+cat,1,1.000,0.800
+umbrella,1,1.000,1.000
+zebra,1,1.000,1.000
+elephant,7,1.000,0.759
+baseball glove,1,1.000,0.900
+bowl,1,1.000,0.800
+oven,1,1.000,1.000
+microwave,1,1.000,0.900
+spoon,1,1.000,0.600
+cup,2,1.000,1.000
+sandwich,1,1.000,0.900
+knife,5,0.967,0.666
+frisbee,3,0.916,0.858
+bird,8,0.848,0.580
+teddy bear,2,0.835,0.668
+dining table,2,0.703,0.545
+person,27,0.703,0.515
+bicycle,2,0.615,0.459
+bottle,3,0.543,0.496
+dog,1,0.500,0.500
+tennis racket,1,0.500,0.250
+baseball bat,1,0.500,0.225
+book,16,0.419,0.184
+car,4,0.397,0.265
+skateboard,3,0.337,0.202
+banana,1,0.125,0.049
+sports ball,1,0.000,0.000
+mouse,1,0.000,0.000

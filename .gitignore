@@ -1,0 +1,11 @@
+venv/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+# Résultats d'entraînement volumineux et datasets
+runs/
+datasets/
+coco128_split/
+.DS_Store
+Thumbs.db
