@@ -1,4 +1,4 @@
-# 🎯 Détection d'objets par Transfer Learning avec YOLOv8n
+#  Détection d'objets par Transfer Learning avec YOLOv8n
 
 **Étude sur COCO128 — Sujet 2** · Module *Vision par ordinateur et apprentissage profond*
 **Auteur :** Fouad El Ouafy
@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 Sommaire
+##  Sommaire
 1. [Objectif](#-objectif)
 2. [Qu'est-ce que la détection d'objets ?](#-quest-ce-que-la-détection-dobjets-)
 3. [Dataset COCO128](#-dataset-coco128)
@@ -24,7 +24,7 @@
 
 ---
 
-## 🎯 Objectif
+##  Objectif
 Adapter (**fine-tuning**) un modèle **YOLOv8n préentraîné sur COCO** à la détection d'objets sur **COCO128**, puis évaluer ses performances (Precision, Recall, mAP@50, mAP@50-95), comparer le modèle **avant et après** fine-tuning, et visualiser ses prédictions.
 
 > ⚠️ **YOLOv8n n'est pas entraîné depuis zéro** : il part des poids préentraînés `yolov8n.pt` (COCO).
@@ -38,7 +38,7 @@ Trouver **quels objets** sont dans une image **et où** : chaque objet est décr
 | *Qu'y a-t-il dans l'image ?* | *Quels objets, et où ?* |
 | 1 étiquette pour toute l'image | N objets : boîte + classe + confiance |
 
-## 🖼️ Dataset COCO128
+##  Dataset COCO128
 128 images de COCO annotées pour **80 classes**. Annotations au **format YOLO** (un fichier `.txt` par image) :
 ```
 class_id  x_center  y_center  width  height     # valeurs normalisées entre 0 et 1
@@ -49,7 +49,7 @@ class_id  x_center  y_center  width  height     # valeurs normalisées entre 0 e
 ![Ground truth](images/02_ground_truth.png)
 ![Statistiques du dataset](images/03_statistiques_dataset.png)
 
-## ✂️ Découpage train / validation / test
+##  Découpage train / validation / test
 Découpage **reproductible au niveau des images** (graine = 42), **sans aucune image commune** entre les ensembles (vérifié par le code) :
 
 | Ensemble | Images | Fichiers labels | Objets annotés |
@@ -58,7 +58,7 @@ Découpage **reproductible au niveau des images** (graine = 42), **sans aucune i
 | Validation (≈15 %) | 19 | 19 | 85 |
 | Test (≈15 %) | 20 | 20 | 106 |
 
-## 🧠 YOLOv8n et Transfer Learning
+##  YOLOv8n et Transfer Learning
 **YOLO = You Only Look Once** : détecteur *single-stage* qui prédit boîtes, classes et confiances en **un seul passage** dans le réseau.
 
 ![Architecture YOLO](images/04_architecture_yolo.png)
@@ -111,7 +111,7 @@ Courbes générées par Ultralytics :
 ![Résultats Ultralytics](images/08_ultralytics_results.png)
 ![Matrice de confusion normalisée](images/09_matrice_confusion_normalisee.png)
 
-## 🏆 Évaluation sur le test indépendant
+##  Évaluation sur le test indépendant
 **IoU (Intersection over Union)** = aire d'intersection / aire d'union entre la boîte prédite et la boîte réelle. Une détection est comptée correcte à **IoU ≥ 0,5** (mAP@50) ; **mAP@50-95** moyenne les seuils de 0,5 à 0,95 (plus strict).
 
 ![Illustration IoU](images/10_illustration_iou.png)
@@ -146,7 +146,7 @@ Seules 34 classes sont présentes dans le test ; **la plupart n'ont que 1 à 3 e
 
 ![AP50 par classe](images/12_ap50_par_classe.png)
 
-## 👁️ Prédictions visuelles
+##  Prédictions visuelles
 Comparaison **Ground Truth (vert)** vs **Prédiction (rouge, avec classe et confiance)** sur des images du test, au seuil de confiance 0,25 et IoU ≥ 0,5.
 
 **Bilan global sur le test :** 59 détections correctes (TP), 21 fausses alarmes (FP), 47 objets manqués (FN) → précision 0,738 et rappel 0,557 *à ce seuil de confiance* (ces valeurs diffèrent des métriques Ultralytics, qui sont calculées sur toute la courbe de confiance). Détail par image : [`results/test_tp_fp_fn_per_image.csv`](results/test_tp_fp_fn_per_image.csv).
@@ -199,7 +199,7 @@ pip install -r requirements.txt
 ```
 Ouvrir le notebook, choisir le kernel `venv`, puis **Run All** (un GPU est fortement recommandé).
 
-## 📚 Références
+##  Références
 1. Redmon, Divvala, Girshick & Farhadi (2016). *You Only Look Once: Unified, Real-Time Object Detection.* CVPR. arXiv:1506.02640
 2. Jocher, Chaurasia & Qiu (2023). *Ultralytics YOLOv8.* https://github.com/ultralytics/ultralytics
 3. Lin et al. (2014). *Microsoft COCO: Common Objects in Context.* ECCV. arXiv:1405.0312
